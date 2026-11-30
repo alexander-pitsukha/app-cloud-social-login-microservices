@@ -1,33 +1,33 @@
-package com.alexander.services.order.service.impl;
+package com.alexander.services.order.service;
 
 import com.alexander.services.library.dto.OrderDto;
 import com.alexander.services.library.exception.ResourceNotFoundException;
+import com.alexander.services.library.service.ServiceImpl;
 import com.alexander.services.order.entity.Order;
 import com.alexander.services.order.repo.OrderRepository;
-import com.alexander.services.order.service.OrderService;
 import com.alexander.services.order.util.Signature;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.convert.support.DefaultConversionService;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Objects;
 
 import static com.alexander.services.library.util.AppConstants.ID;
 
 @Service
 @Transactional(readOnly = true)
-@RequiredArgsConstructor
 @Slf4j
-public class OrderServiceIml implements OrderService {
+public class OrderServiceIml extends ServiceImpl<OrderRepository, Order, OrderDto> implements OrderService {
 
     private final OrderRepository orderRepository;
     private final DefaultConversionService defaultConversionService;
+
+    public OrderServiceIml(OrderRepository orderRepository, DefaultConversionService defaultConversionService) {
+        super(orderRepository, defaultConversionService, Order.class, OrderDto.class);
+        this.orderRepository = orderRepository;
+        this.defaultConversionService = defaultConversionService;
+    }
 
     @Transactional
     @Override
@@ -51,30 +51,9 @@ public class OrderServiceIml implements OrderService {
     }
 
     @Override
-    public Page<OrderDto> findAll(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<Order> orders = orderRepository.findAll(pageable);
-        return orders.map(order -> defaultConversionService.convert(order, OrderDto.class));
-    }
-
-    @Override
-    public OrderDto findById(Long id) {
-        Order order = orderRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Order", ID, id));
-        return defaultConversionService.convert(order, OrderDto.class);
-    }
-
-    @Override
     public List<OrderDto> findByProduct(Long productId) {
         List<Order> orders = orderRepository.findByProduct(productId);
         return orders.stream().map(order -> defaultConversionService.convert(order, OrderDto.class)).toList();
-    }
-
-    @Transactional
-    @Override
-    public OrderDto save(OrderDto orderDto) {
-        Order order = Objects.requireNonNull(defaultConversionService.convert(orderDto, Order.class));
-        order = orderRepository.save(order);
-        return defaultConversionService.convert(order, OrderDto.class);
     }
 
     @Transactional
@@ -99,10 +78,9 @@ public class OrderServiceIml implements OrderService {
         order.setRazorpaySignature(orderDto.getRazorpaySignature());
     }
 
-    @Transactional
     @Override
-    public void deleteById(Long id) {
-        orderRepository.deleteById(id);
+    public String getEntityClassName() {
+        return Order.class.getSimpleName();
     }
 
 }

@@ -27,7 +27,9 @@ public class AppProperties {
     @Validated
     public static class Auth {
         @NotBlank
-        private String tokenSecret;
+        private String privateKey;
+        @NotBlank
+        private String publicKey;
         @NotBlank
         private long tokenExpirationMsec;
     }

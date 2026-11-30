@@ -1,6 +1,5 @@
 package com.alexander.services.gateway.controller;
 
-import com.alexander.services.library.util.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

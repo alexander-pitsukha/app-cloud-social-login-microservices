@@ -26,4 +26,4 @@ razorpay:
 
 app:
   auth:
-    token-secret: ${JWT_TOKEN_SECRET}
+    public-key: ${PUBLIC_KEY}

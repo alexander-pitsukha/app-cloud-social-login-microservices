@@ -22,11 +22,11 @@ spring:
 gateway:
   security:
     open-api-endpoints:
-      - /auth/signup
-      - /auth/signin
-      - /oauth2/authorization
-      - /login/oauth2/code/
+      - /identity-service/auth/signup
+      - /identity-service/auth/signin
+      - /identity-service/oauth2/authorization
+      - /identity-service/login/oauth2/code/
 
 app:
   auth:
-    token-secret: ${JWT_TOKEN_SECRET}
+    public-key: ${PUBLIC_KEY}

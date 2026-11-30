@@ -75,7 +75,8 @@ app:
     authorized-redirect-uris: http://localhost:8081/oauth2/redirect,myandroidapp://oauth2/redirect,myiosapp://oauth2/redirect
   auth:
     token-expiration-msec: ${JWT_TOKEN_EXPIRATION_MSE}
-    token-secret: ${JWT_TOKEN_SECRET}
+    private-key: ${PRIVATE_KEY}
+    public-key: ${PUBLIC_KEY}
 
 gateway:
   service:

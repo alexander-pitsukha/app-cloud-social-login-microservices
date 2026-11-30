@@ -51,11 +51,6 @@
             <version>${lombok.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.alexander</groupId>
-            <artifactId>common-library</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
             <optional>true</optional>

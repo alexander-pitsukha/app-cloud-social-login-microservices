@@ -22,7 +22,7 @@ public class AppProperties {
     public static class Auth {
 
         @NotBlank
-        private String tokenSecret;
+        private String publicKey;
 
         @NotBlank
         private long tokenExpirationMsec;
